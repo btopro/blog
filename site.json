@@ -253,7 +253,7 @@
         },
         {
             "id": "item-d21d217e-bead-408f-bd0d-4459cb918914",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-d21d217e-bead-408f-bd0d-4459cb918914/index.html",
             "slug": "hax/sustainable-impact-and-innovation-pipeline",
             "order": 0,
@@ -309,7 +309,7 @@
         },
         {
             "id": "item-e69dc923-a3a6-4052-8726-9aeec9c2105c",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-e69dc923-a3a6-4052-8726-9aeec9c2105c/index.html",
             "slug": "life/the-teachable",
             "order": 1,
@@ -340,11 +340,118 @@
             }
         },
         {
+            "id": "item-cca95c4e-4d2e-433c-8c86-32d9f1749787",
+            "indent": 1,
+            "location": "pages/item-cca95c4e-4d2e-433c-8c86-32d9f1749787/index.html",
+            "slug": "work/fossy25",
+            "order": 1,
+            "parent": "item-0c02becd-f145-497d-a233-7866dbb6a3ae",
+            "title": "FOSSY25",
+            "description": "Another year and I'm back in Portland to learn more about community development and management. This year I feel a bit more well equipped for the talks thus far from lessons learned last time. Some w",
+            "metadata": {
+                "locked": false,
+                "created": 1754090817,
+                "images": {},
+                "videos": {},
+                "updated": 1773778674,
+                "files": [
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/HAX-history.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/HAX-history.png",
+                        "url": "files/HAX-history.png",
+                        "type": "image/png",
+                        "name": "HAX-history.png",
+                        "size": 336847
+                    },
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/Legend.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/Legend.png",
+                        "url": "files/Legend.png",
+                        "type": "image/png",
+                        "name": "Legend.png",
+                        "size": 66723
+                    },
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/Legend_1.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/Legend_1.png",
+                        "url": "files/Legend_1.png",
+                        "type": "image/png",
+                        "name": "Legend_1.png",
+                        "size": 66723
+                    },
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/3.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/3.png",
+                        "url": "files/3.png",
+                        "type": "image/png",
+                        "name": "3.png",
+                        "size": 83287
+                    }
+                ],
+                "published": true,
+                "hideInMenu": false,
+                "tags": [
+                    "Events",
+                    "2025"
+                ],
+                "readtime": 4,
+                "status": ""
+            }
+        },
+        {
+            "id": "item-8a167c92-4b83-49d0-b387-78f8bf37ab44",
+            "indent": 1,
+            "location": "pages/item-8a167c92-4b83-49d0-b387-78f8bf37ab44/index.html",
+            "slug": "hax/benevolent-restrictions",
+            "order": 1,
+            "parent": "item-07636896-5843-47a7-8cf6-bd7798992831",
+            "title": "Benevolent restrictions",
+            "description": "Hockey is a simple game that is difficult to play. Ice, movement, specialized equipment. But play it without nets and you can't envision how it works. Without lines and it's too easy to defeat. Play ",
+            "metadata": {
+                "locked": false,
+                "created": 1770315346,
+                "images": {},
+                "videos": {},
+                "updated": 1773778691,
+                "published": true,
+                "hideInMenu": false,
+                "readtime": 3,
+                "files": [
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/haxthewebroad.jpg",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/haxthewebroad.jpg",
+                        "url": "files/haxthewebroad.jpg",
+                        "type": "image/jpeg",
+                        "name": "haxthewebroad.jpg",
+                        "size": 81119
+                    }
+                ],
+                "image": "files/haxthewebroad.jpg",
+                "status": ""
+            }
+        },
+        {
+            "id": "item-20bed754-532e-4bab-8d9a-a0d57c6d03c7",
+            "indent": 0,
+            "location": "pages/item-20bed754-532e-4bab-8d9a-a0d57c6d03c7/index.html",
+            "slug": "breakthrough",
+            "order": 1,
+            "parent": null,
+            "title": "Breakthrough",
+            "description": "",
+            "metadata": {
+                "created": 1797276417,
+                "updated": 1797276417,
+                "images": [],
+                "videos": []
+            }
+        },
+        {
             "id": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "indent": 0,
             "location": "pages/item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18/index.html",
             "slug": "life",
-            "order": 1,
+            "order": 2,
             "parent": null,
             "title": "Life",
             "description": "",
@@ -500,7 +607,7 @@
         },
         {
             "id": "item-db9cc0da-f894-413c-ba2c-1f55187fac78",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-db9cc0da-f894-413c-ba2c-1f55187fac78/index.html",
             "slug": "life/do-i-have-a-computer",
             "order": 4,
@@ -530,7 +637,7 @@
             "indent": 1,
             "location": "pages/item-2d2887cc-08c8-4f22-8554-abcce1823282/index.html",
             "slug": "life/the-infinite-void",
-            "order": 4,
+            "order": 5,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "The infinite void",
             "description": "Staring off, into nothing. Spacing out, focusing on the sound and the feeling of the sun beating down on my arms. I don't know what it is.. but when I see others relax at the beach I can't help but f",
@@ -563,7 +670,7 @@
             "indent": 1,
             "location": "pages/item-be5cdfec-cdfd-4db8-8ace-8b13f3da004a/index.html",
             "slug": "life/annabella",
-            "order": 5,
+            "order": 6,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Annabella",
             "description": "The wheels squeaked on the cart, boosting my kid sister I placed her in the front part kids sit in. Five years old, happy to have someone who could lift her high. I was fifteen when we went to a rand",
@@ -608,7 +715,7 @@
             "indent": 1,
             "location": "pages/item-006601d9-4063-4bd9-ba32-3e959b631d31/index.html",
             "slug": "life/hey-remember-when",
-            "order": 6,
+            "order": 7,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Hey, remember when",
             "description": "A couch. It had to be the couch. The bastard scurries away, unheeding in the warnings of the past weeks. Undeterred in his quest for one thing. One, insatiable goal.\nTo build a nest, in my \"Effing\" c",
@@ -675,7 +782,7 @@
             "indent": 1,
             "location": "pages/item-15cbf071-ff46-4ec6-90dd-35c57537af97/index.html",
             "slug": "life/fortify",
-            "order": 7,
+            "order": 8,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Fortify",
             "description": "\"FORT. NIGHT.\"\nThey yell. Not in the way that teenagers rushing home from school to dominate their\n  friends yell but in the way of innocence. The yell of the joy of dad suggesting that\n  we build a ",
@@ -711,7 +818,7 @@
             "indent": 1,
             "location": "pages/item-c97a8e67-971e-4e92-8b38-e348c780d072/index.html",
             "slug": "life/golden-shimmering-joy",
-            "order": 8,
+            "order": 9,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Golden, shimmering, joy",
             "description": "I had one of the best days of my life. when they happen, you have to write them down. I saw my son take the first step toward becoming a person of character and strength without being pushed. His aut",
@@ -735,7 +842,7 @@
             "indent": 1,
             "location": "pages/item-c01a9db3-d74c-d8f9-c813-3c1bd61695a0/index.html",
             "slug": "life/compartmentalizing",
-            "order": 9,
+            "order": 10,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Compartmentalizing",
             "description": "bitter sweet. 15 minutes spent creating things out of previous lego sets with my son made the entire day. I couldn't sleep tonight, so instead of a beer I had a ginger ale and thought about what I lo",
@@ -759,7 +866,7 @@
             "indent": 1,
             "location": "pages/item-401610da-127f-602f-5298-265f5eea00ee/index.html",
             "slug": "life/straddling-the-abyss",
-            "order": 10,
+            "order": 11,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Straddling the Abyss",
             "description": "The tight rope walker\nHe looks to his left..\ncertain death.He tilts to the right, also, certain death. It would appear that the only path forward, was the only way to go. No ability to step backward,",
@@ -783,7 +890,7 @@
             "indent": 1,
             "location": "pages/item-e8c71c40-1351-7293-ae61-2e01b348f71f/index.html",
             "slug": "life/dood",
-            "order": 11,
+            "order": 12,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Dood",
             "description": "dudes crying.\ndude&#8217;s crying.\ndude, is, crying.\nThis dude, has been crying uncontrollably for the last hour about how wonderful my son is. I'll recall for you what happened and it won't need muc",
@@ -804,7 +911,7 @@
         },
         {
             "id": "item-930234f4-c1d5-1d04-b08a-fddc47aa98dd",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-930234f4-c1d5-1d04-b08a-fddc47aa98dd/index.html",
             "slug": "life/generation-uine",
             "order": 13,
@@ -833,7 +940,7 @@
             "indent": 1,
             "location": "pages/item-1b6dd8f4-a01e-45d6-dafe-944b4c60320e/index.html",
             "slug": "life/end-of-summer",
-            "order": 13,
+            "order": 14,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "End of Summer",
             "description": "The sleepless nights, the early mornings, the last minute requests. It's the magical time of the year known as the end of summer. The time just after all the last minute work is put in to ensure thin",
@@ -857,7 +964,7 @@
             "indent": 1,
             "location": "pages/item-897d5115-b6de-2c55-afa7-ba3262f4d9ca/index.html",
             "slug": "life/pure-joy",
-            "order": 14,
+            "order": 15,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Pure Joy",
             "description": "The family gathered, friends came and we all shared a laugh.\nThen, he pulled me aside. My oldest was concerned as to why he wasn't getting ready for bed yet. \"I have to start getting ready for bed ca",
@@ -878,7 +985,7 @@
         },
         {
             "id": "item-c9e2488a-44dd-f0d4-4b3f-651245add81a",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-c9e2488a-44dd-f0d4-4b3f-651245add81a/index.html",
             "slug": "life/the-perfect-cup-of-coffee",
             "order": 16,
@@ -907,7 +1014,7 @@
             "indent": 1,
             "location": "pages/item-cf16c3d9-b209-43a5-b92a-27bffda4a265/index.html",
             "slug": "life/finding-the-edge",
-            "order": 16,
+            "order": 17,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Finding the edge",
             "description": "Toe, heel, toe, heel..\nhips open, foot presses toe, rocker back to heel...\nfall. {get up}. let's do it again.\nfall.. ...again\nfall. AGAIN.\nFind the edge... need to find the edge\nfall. Get up.. get. U",
@@ -943,7 +1050,7 @@
             "indent": 1,
             "location": "pages/item-1428b18c-dfcc-498a-86c9-74bb2619b40d/index.html",
             "slug": "life/welcome-to-the-25-26-season-",
-            "order": 17,
+            "order": 18,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Welcome to the 25-26 season!",
             "description": "Hello and welcome to the 2025-26 season of SCYIHA programming!\nThe board changed over June 9th and while I've wanted to say hello, getting programming launched and organized the higher prio",
@@ -979,7 +1086,7 @@
             "indent": 1,
             "location": "pages/item-19fa5a3a-eb9e-42df-97ba-a5de49726c9b/index.html",
             "slug": "life/scrimmage-feedback-8/16",
-            "order": 18,
+            "order": 19,
             "parent": "item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18",
             "title": "Scrimmage feedback 8/16",
             "description": "Here's a clip from our game this weekend. Watch it a few times, and then see notes below.\n\nin zone coverage\nCoverage in zone to start this clip is solid but could use a few improvements\n\nSam locking ",
@@ -1066,97 +1173,6 @@
             }
         },
         {
-            "id": "item-cca95c4e-4d2e-433c-8c86-32d9f1749787",
-            "indent": 1,
-            "location": "pages/item-cca95c4e-4d2e-433c-8c86-32d9f1749787/index.html",
-            "slug": "work/fossy25",
-            "order": 1,
-            "parent": "item-0c02becd-f145-497d-a233-7866dbb6a3ae",
-            "title": "FOSSY25",
-            "description": "Another year and I'm back in Portland to learn more about community development and management. This year I feel a bit more well equipped for the talks thus far from lessons learned last time. Some w",
-            "metadata": {
-                "locked": false,
-                "created": 1754090817,
-                "images": {},
-                "videos": {},
-                "updated": 1773778674,
-                "files": [
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/HAX-history.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/HAX-history.png",
-                        "url": "files/HAX-history.png",
-                        "type": "image/png",
-                        "name": "HAX-history.png",
-                        "size": 336847
-                    },
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/Legend.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/Legend.png",
-                        "url": "files/Legend.png",
-                        "type": "image/png",
-                        "name": "Legend.png",
-                        "size": 66723
-                    },
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/Legend_1.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/Legend_1.png",
-                        "url": "files/Legend_1.png",
-                        "type": "image/png",
-                        "name": "Legend_1.png",
-                        "size": 66723
-                    },
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/3.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/3.png",
-                        "url": "files/3.png",
-                        "type": "image/png",
-                        "name": "3.png",
-                        "size": 83287
-                    }
-                ],
-                "published": true,
-                "hideInMenu": false,
-                "tags": [
-                    "Events",
-                    "2025"
-                ],
-                "readtime": 4,
-                "status": ""
-            }
-        },
-        {
-            "id": "item-8a167c92-4b83-49d0-b387-78f8bf37ab44",
-            "indent": 1,
-            "location": "pages/item-8a167c92-4b83-49d0-b387-78f8bf37ab44/index.html",
-            "slug": "hax/benevolent-restrictions",
-            "order": 1,
-            "parent": "item-07636896-5843-47a7-8cf6-bd7798992831",
-            "title": "Benevolent restrictions",
-            "description": "Hockey is a simple game that is difficult to play. Ice, movement, specialized equipment. But play it without nets and you can't envision how it works. Without lines and it's too easy to defeat. Play ",
-            "metadata": {
-                "locked": false,
-                "created": 1770315346,
-                "images": {},
-                "videos": {},
-                "updated": 1773778691,
-                "published": true,
-                "hideInMenu": false,
-                "readtime": 3,
-                "files": [
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/haxthewebroad.jpg",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/haxthewebroad.jpg",
-                        "url": "files/haxthewebroad.jpg",
-                        "type": "image/jpeg",
-                        "name": "haxthewebroad.jpg",
-                        "size": 81119
-                    }
-                ],
-                "image": "files/haxthewebroad.jpg",
-                "status": ""
-            }
-        },
-        {
             "id": "item-802d3c36-cd68-4eb7-b45c-761a779c08d5",
             "indent": 1,
             "location": "pages/item-802d3c36-cd68-4eb7-b45c-761a779c08d5/index.html",
@@ -1182,11 +1198,53 @@
             }
         },
         {
+            "id": "item-e041c3c7-f650-48b6-bff5-671346e7a0ad",
+            "indent": 1,
+            "location": "pages/item-e041c3c7-f650-48b6-bff5-671346e7a0ad/index.html",
+            "slug": "hax/the-many-me-s",
+            "order": 2,
+            "parent": "item-07636896-5843-47a7-8cf6-bd7798992831",
+            "title": "the many me's",
+            "description": "\n",
+            "metadata": {
+                "created": 1777479781,
+                "updated": 1777565950,
+                "images": [],
+                "videos": [],
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "readtime": 2,
+                "files": [
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/image_9.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/image_9.png",
+                        "url": "files/image_9.png",
+                        "type": "image/png",
+                        "name": "image_9.png",
+                        "size": 904924
+                    },
+                    {
+                        "path": "/home/bto108a/Documents/git/btopro/blog/files/image_10.png",
+                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/image_10.png",
+                        "url": "files/image_10.png",
+                        "type": "image/png",
+                        "name": "image_10.png",
+                        "size": 732482
+                    }
+                ],
+                "image": "files/image_10.png",
+                "tags": [
+                    "praw"
+                ]
+            }
+        },
+        {
             "id": "item-0c02becd-f145-497d-a233-7866dbb6a3ae",
             "indent": 0,
             "location": "pages/item-0c02becd-f145-497d-a233-7866dbb6a3ae/index.html",
             "slug": "work",
-            "order": 2,
+            "order": 3,
             "parent": null,
             "title": "Work",
             "description": "",
@@ -2987,74 +3045,8 @@
             }
         },
         {
-            "id": "item-07636896-5843-47a7-8cf6-bd7798992831",
-            "indent": 0,
-            "location": "pages/item-07636896-5843-47a7-8cf6-bd7798992831/index.html",
-            "slug": "hax",
-            "order": 3,
-            "parent": null,
-            "title": "HAX",
-            "description": "We know what you actually care about my thoughts on. (it's nothing but shhh)\n",
-            "metadata": {
-                "locked": false,
-                "created": 1770315237,
-                "images": [],
-                "videos": [],
-                "updated": 1774981002,
-                "published": true,
-                "hideInMenu": false,
-                "tags": [
-                    "hax"
-                ],
-                "readtime": 1,
-                "status": ""
-            }
-        },
-        {
-            "id": "item-e041c3c7-f650-48b6-bff5-671346e7a0ad",
-            "indent": 0,
-            "location": "pages/item-e041c3c7-f650-48b6-bff5-671346e7a0ad/index.html",
-            "slug": "hax/the-many-me-s",
-            "order": 3,
-            "parent": "item-07636896-5843-47a7-8cf6-bd7798992831",
-            "title": "the many me's",
-            "description": "\n",
-            "metadata": {
-                "created": 1777479781,
-                "updated": 1777565950,
-                "images": [],
-                "videos": [],
-                "published": true,
-                "hideInMenu": false,
-                "locked": false,
-                "readtime": 2,
-                "files": [
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/image_9.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/image_9.png",
-                        "url": "files/image_9.png",
-                        "type": "image/png",
-                        "name": "image_9.png",
-                        "size": 904924
-                    },
-                    {
-                        "path": "/home/bto108a/Documents/git/btopro/blog/files/image_10.png",
-                        "fullUrl": "//home/bto108a/Documents/git/btopro/blog/files/image_10.png",
-                        "url": "files/image_10.png",
-                        "type": "image/png",
-                        "name": "image_10.png",
-                        "size": 732482
-                    }
-                ],
-                "image": "files/image_10.png",
-                "tags": [
-                    "praw"
-                ]
-            }
-        },
-        {
             "id": "item-b74ea009-29c2-4b4e-8706-f63d9e2f07e9",
-            "indent": 0,
+            "indent": 1,
             "location": "pages/item-b74ea009-29c2-4b4e-8706-f63d9e2f07e9/index.html",
             "slug": "hax/no-talk-of-flying-cars",
             "order": 3,
@@ -3092,11 +3084,35 @@
             }
         },
         {
-            "id": "item-51064b9d-e04d-4156-8980-3a03da6abd16",
+            "id": "item-07636896-5843-47a7-8cf6-bd7798992831",
             "indent": 0,
+            "location": "pages/item-07636896-5843-47a7-8cf6-bd7798992831/index.html",
+            "slug": "hax",
+            "order": 4,
+            "parent": null,
+            "title": "HAX",
+            "description": "We know what you actually care about my thoughts on. (it's nothing but shhh)\n",
+            "metadata": {
+                "locked": false,
+                "created": 1770315237,
+                "images": [],
+                "videos": [],
+                "updated": 1774981002,
+                "published": true,
+                "hideInMenu": false,
+                "tags": [
+                    "hax"
+                ],
+                "readtime": 1,
+                "status": ""
+            }
+        },
+        {
+            "id": "item-51064b9d-e04d-4156-8980-3a03da6abd16",
+            "indent": 1,
             "location": "pages/item-51064b9d-e04d-4156-8980-3a03da6abd16/index.html",
             "slug": "hax/building-a-city",
-            "order": 5,
+            "order": 4,
             "parent": "item-07636896-5843-47a7-8cf6-bd7798992831",
             "title": "Building a City",
             "description": "This is a story of the past, leading into the future. When nothing exists, most can't envision what could. When something exists, many still envision that that is how it will always be. A true few ca",
@@ -3116,7 +3132,7 @@
             "indent": 0,
             "location": "pages/item-9a185c5f-542b-4b53-a531-74dc882752a7/index.html",
             "slug": "contact",
-            "order": 4,
+            "order": 5,
             "parent": null,
             "title": "Contact",
             "description": "hax @ psu [dot] edu\n@btopro - discord\n@btopro - x\n@btopro - linkedIn\n@btopro - mastodon\n",
