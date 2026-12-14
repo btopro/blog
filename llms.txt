@@ -23,6 +23,9 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [About](https://btopro.com/pages/item-87440d77-c8be-4443-86f6-ad665a43538f/index.md): "Problematic", "too sarcastic", "lacks seriousness" Yes, and so many more issues from there.
 - [Sustainable Impact and Innovation Pipeline](https://btopro.com/pages/item-d21d217e-bead-408f-bd0d-4459cb918914/index.md): Do more with less.
 - [The Teachable](https://btopro.com/pages/item-e69dc923-a3a6-4052-8726-9aeec9c2105c/index.md): Skill is the learned behavior of repetition and desire to improve.
+- [FOSSY25](https://btopro.com/pages/item-cca95c4e-4d2e-433c-8c86-32d9f1749787/index.md): Another year and I'm back in Portland to learn more about community development and management.
+- [Benevolent restrictions](https://btopro.com/pages/item-8a167c92-4b83-49d0-b387-78f8bf37ab44/index.md): Hockey is a simple game that is difficult to play. Ice, movement, specialized equipment.
+- [Breakthrough](https://btopro.com/pages/item-20bed754-532e-4bab-8d9a-a0d57c6d03c7/index.md): Anytime I have some major accomplishment at work or I achieve something that I previously didn't think I would be able to...
 - [Life](https://btopro.com/pages/item-84f3ef38-edc8-4d5d-be9b-eba6611eeb18/index.md)
 - [Keep moving: Week 0](https://btopro.com/pages/item-88a3c232-54d6-4179-8059-634223f201c4/index.md): I've felt 2020 coming for a long time. I still recall the realization.
 - [Catching Gman](https://btopro.com/pages/item-92cf5d68-96a8-44c4-b31a-9aae74c08ab7/index.md): Cut to ribbons tonight by a memory maintained and a thank you I didn't expect.
@@ -42,9 +45,8 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [Finding the edge](https://btopro.com/pages/item-cf16c3d9-b209-43a5-b92a-27bffda4a265/index.md): Toe, heel, toe, heel.. hips open, foot presses toe, rocker back to heel... fall. {get up}. let's do it again. fall.. ...again fall.
 - [Welcome to the 25-26 season!](https://btopro.com/pages/item-1428b18c-dfcc-498a-86c9-74bb2619b40d/index.md): Hello and welcome to the 2025-26 season of SCYIHA programming!
 - [Scrimmage feedback 8/16](https://btopro.com/pages/item-19fa5a3a-eb9e-42df-97ba-a5de49726c9b/index.md): Here's a clip from our game this weekend. Watch it a few times, and then see notes below. in zone coverage Coverage in zone to start this clip is solid but could use a few improvements Sam locking up the O in the corner is great.
-- [FOSSY25](https://btopro.com/pages/item-cca95c4e-4d2e-433c-8c86-32d9f1749787/index.md): Another year and I'm back in Portland to learn more about community development and management.
-- [Benevolent restrictions](https://btopro.com/pages/item-8a167c92-4b83-49d0-b387-78f8bf37ab44/index.md): Hockey is a simple game that is difficult to play. Ice, movement, specialized equipment.
 - [Open source CMS - The 4th turning](https://btopro.com/pages/item-802d3c36-cd68-4eb7-b45c-761a779c08d5/index.md): A parking lot conversation with a dear friend last night lead to these thoughts of what is the 4th turning when it comes to content web?
+- [the many me's](https://btopro.com/pages/item-e041c3c7-f650-48b6-bff5-671346e7a0ad/index.md): The other day I opened 12 copies of myself and then accomplished more work in a 24 hour period than I could have previously finished in 6 months.
 - [Work](https://btopro.com/pages/item-0c02becd-f145-497d-a233-7866dbb6a3ae/index.md)
 - [Why I started hax-camp](https://btopro.com/pages/item-82b4b5d3-b8cb-4fab-ac71-10b98a0dac91/index.md): Hi. I'm Bryan Ollendyke, and I have a vision of the future and, I think, a way to get there.
 - [The Climb](https://btopro.com/pages/item-4a18ebe0-cf6a-49cd-9531-4c430ba2a9e0/index.md): It was New years Eve 2018, or shortly before it.
@@ -96,9 +98,8 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [This is not reality](https://btopro.com/pages/item-be6f30a2-8a4d-e986-6af3-930f91e00464/index.md): Chapter 1: The Shower A Developer takes a shower. A Developer closes his eyes, breathes deeply, and presses the water over his scalp and eyes and face.
 - [DDoSA](https://btopro.com/pages/item-818bd74d-1af8-6db0-3fb0-c1fe996c4f9d/index.md): We live in the age of Citizen agents‏. Everyone can become their own nation state because of the authority that technology affords us.
 - [Sustainable Systems Development: A moral issue](https://btopro.com/pages/item-c6866e7a-1981-8c76-293a-0b96181e4945/index.md): Sustainability has been a "hot" topic for the last five plus years now.
-- [HAX](https://btopro.com/pages/item-07636896-5843-47a7-8cf6-bd7798992831/index.md): We know what you actually care about my thoughts on and it's a whole lot less than I have thoughts about that's for sure.
-- [the many me's](https://btopro.com/pages/item-e041c3c7-f650-48b6-bff5-671346e7a0ad/index.md): The other day I opened 12 copies of myself and then accomplished more work in a 24 hour period than I could have previously finished in 6 months.
 - [No talk of Flying Cars](https://btopro.com/pages/item-b74ea009-29c2-4b4e-8706-f63d9e2f07e9/index.md): I am done with talk of flying cars. Full stop. That's the blog post.
+- [HAX](https://btopro.com/pages/item-07636896-5843-47a7-8cf6-bd7798992831/index.md): We know what you actually care about my thoughts on and it's a whole lot less than I have thoughts about that's for sure.
 - [Building a City](https://btopro.com/pages/item-51064b9d-e04d-4156-8980-3a03da6abd16/index.md): This is a story of the past, leading into the future. When nothing exists, most can't envision what could.
 - [Contact](https://btopro.com/pages/item-9a185c5f-542b-4b53-a531-74dc882752a7/index.md): hax @ psu [dot] edu @btopro - discord @btopro - x @btopro - linkedIn @btopro - mastodon
 

@@ -30,7 +30,7 @@
                 "canonical": true
             },
             "created": 1698074988,
-            "updated": 1795612400,
+            "updated": 1797277108,
             "git": {
                 "vendor": "github",
                 "branch": "gh-pages"
@@ -438,12 +438,19 @@
             "order": 1,
             "parent": null,
             "title": "Breakthrough",
-            "description": "",
+            "description": "Anytime I have some major accomplishment at work or I achieve something that I previously didn't think I would be able to... I usually end up having an emotional break. It comes at a really weird time",
             "metadata": {
                 "created": 1797276417,
-                "updated": 1797276417,
+                "updated": 1797277108,
                 "images": [],
-                "videos": []
+                "videos": [],
+                "overridePathauto": false,
+                "published": true,
+                "hideInMenu": false,
+                "linkTarget": "_self",
+                "locked": false,
+                "readtime": 3,
+                "files": []
             }
         },
         {
