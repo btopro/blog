@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "remix-with-hax",
+      "title": "Remix with HAX",
+      "location": "regions/remix-with-hax.html",
+      "order": 1000,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}
