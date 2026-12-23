@@ -194,7 +194,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
     public function __construct($basePath = NULL, $location = "./site.json") {
       $this->basePath = $basePath;
       if ($this->basePath === NULL) {
-        $this->basePath = $this->request_uri();
+        $this->basePath = $this->getSiteBasePath();
       }
       $this->cdn = './';
       $this->developerMode = FALSE;
@@ -329,8 +329,8 @@ if (!isset($GLOBALS['HAXCMS'])) {
      * @return string HTML blob for hte <base> tag
      */
     public function getBaseTag() {
-      // Security (SEC-SANITIZE): escape basePath (derived from REQUEST_URI) so a
-      // crafted URL cannot break out of the href attribute (reflected XSS).
+      // Security (SEC-SANITIZE): basePath is escaped for the href attribute;
+      // it comes from SCRIPT_NAME or HAXSITE_BASE_URL, never the request URL.
       return '<base href="' . htmlspecialchars($this->basePath, ENT_QUOTES, 'UTF-8') . '" />';
     }
     public function cacheBusterHash() {
@@ -376,7 +376,210 @@ if (!isset($GLOBALS['HAXCMS'])) {
      * @return string an html chunk of tags for the head section
      * @todo move this to a render function / section / engine
      */
+    /**
+     * haxtheweb/issues#3431: start the site builder and the active theme
+     * loading while the page is still being parsed. Mirrors
+     * HAXCMSSite::bootImportsMarkup and haxcms-nodejs src/lib/bootImports.js,
+     * and emits the same markup.
+     *
+     * A modulepreload fetches only the file it names; the builder and the
+     * theme each sit on a chain of imports the browser only discovers once
+     * something imports them, which used to wait for the autoloader and then
+     * for the builder. These are the same module URLs the autoloader and
+     * build-haxcms.js resolve, so nothing loads twice, and a failure here is
+     * ignored: the normal boot (with its CDN fallback) still runs.
+     *
+     * Invariants:
+     * - Only a registry path (@scope/package/file.js) or a site's own
+     *   ./custom/build/ file is imported; anything else from site.json is
+     *   dropped. Neither can contain a quote, backslash, "<" or "..".
+     * - Registry modules come from globalThis.__appCDN, else from the base
+     *   the page's loader uses. A base that is not "./" or a plain http(s)
+     *   URL ending in "/" means no script at all: a guess would load a
+     *   second copy of every module.
+     * - The custom build is skipped when globalThis.__appCustomEnv is set.
+     */
+    public static function bootImportPaths($themePath = '') {
+      $registry = array('@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js');
+      $custom = '';
+      $theme = (string) $themePath;
+      if (strpos($theme, '..') === FALSE) {
+        if (preg_match('/^@[a-z0-9][a-z0-9._-]*\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)*\.js$/i', $theme) && !in_array($theme, $registry, TRUE)) {
+          $registry[] = $theme;
+        }
+        else if (preg_match('/^\.\/custom\/build\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)*\.js$/i', $theme)) {
+          $custom = $theme;
+        }
+      }
+      return array('registry' => $registry, 'custom' => $custom);
+    }
+    /**
+     * haxtheweb/issues#3468: cross-document view transitions between HAX
+     * documents. A single-site deploy has no system library, so the markup
+     * is carried here; it is the same bytes as HAXCMSSite::viewTransitionsMarkup
+     * (system/backend/php/lib/viewTransitions.html, haxcms-nodejs
+     * src/lib/viewTransitions.html) and a test keeps them equal.
+     */
+    public static function viewTransitionsMarkup() {
+      return <<<'HAXCMS_VIEW_TRANSITIONS'
+  <!-- Cross-document view transitions between HAX documents (haxtheweb/issues#3468). Kept byte-identical in haxcms-nodejs (src/lib/viewTransitions.html) and haxcms-php (system/backend/php/lib/viewTransitions.html). -->
+  <style id="haxcms-view-transitions">
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+    ::view-transition-group(haxcms-site) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); overflow: clip; }
+    ::view-transition-old(haxcms-site), ::view-transition-new(haxcms-site) { width: 100%; height: 100%; object-fit: cover; object-position: top center; animation-duration: 420ms; }
+    html:active-view-transition-type(to-site)::view-transition-old(root), html:active-view-transition-type(to-workbench)::view-transition-old(root) { animation: 180ms ease-out both haxcms-vt-fade-out; }
+    html:active-view-transition-type(to-site)::view-transition-new(root), html:active-view-transition-type(to-workbench)::view-transition-new(root) { animation: 300ms ease-out 80ms both haxcms-vt-fade-in; }
+    html:active-view-transition-type(site-to-site)::view-transition-old(root) { animation: 240ms ease-in both haxcms-vt-out-start; }
+    html:active-view-transition-type(site-to-site)::view-transition-new(root) { animation: 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both haxcms-vt-in-end; }
+    @keyframes haxcms-vt-fade-out { to { opacity: 0; } }
+    @keyframes haxcms-vt-fade-in { from { opacity: 0; } }
+    @keyframes haxcms-vt-out-start { to { opacity: 0; transform: translateX(-48px); } }
+    @keyframes haxcms-vt-in-end { from { opacity: 0; transform: translateX(48px); } }
+    html[dir="rtl"]:active-view-transition-type(site-to-site)::view-transition-old(root) { animation-name: haxcms-vt-out-end; }
+    html[dir="rtl"]:active-view-transition-type(site-to-site)::view-transition-new(root) { animation-name: haxcms-vt-in-start; }
+    @keyframes haxcms-vt-out-end { to { opacity: 0; transform: translateX(48px); } }
+    @keyframes haxcms-vt-in-start { from { opacity: 0; transform: translateX(-48px); } }
+  </style>
+  <script id="haxcms-view-transitions-script">
+    // Inline and classic on purpose: pagereveal fires before module scripts
+    // run. Names the shared element and sets the transition type; the opt-in
+    // itself is the @view-transition rule above, which both documents have.
+    (function () {
+      var NAME = "haxcms-site";
+      var KEY = "haxcms-view-transitions";
+      // a site lives at <anything>/sites/<name>/ or /_sites/<name>/; anything else is the workbench
+      function siteRootOf(href) {
+        try {
+          var m = new URL(href, document.baseURI).pathname.match(/^(.*\/_?sites\/[^/]+\/)/);
+          return m ? m[1] : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function typeFor(fromSite, toSite) {
+        if (!fromSite && toSite) return "to-site";
+        if (fromSite && !toSite) return "to-workbench";
+        if (fromSite && toSite && fromSite !== toSite) return "site-to-site";
+        return null;
+      }
+      // workbench cards (app-hax-site-bar) in shadow roots, page or not
+      function eachCard(callback) {
+        (function walk(root) {
+          var all = root.querySelectorAll("*");
+          for (var i = 0; i < all.length; i++) {
+            if (all[i].tagName === "APP-HAX-SITE-BAR") callback(all[i]);
+            if (all[i].shadowRoot) walk(all[i].shadowRoot);
+          }
+        })(document);
+      }
+      function preview(card) {
+        return card && typeof card.viewTransitionPreview === "function" ? card.viewTransitionPreview() : null;
+      }
+      // a view-transition-name inside a shadow root is not captured across
+      // documents, so a light DOM copy of the card's preview stands in for it
+      var ghostEl = null;
+      function ghost(p) {
+        ghostEl = document.createElement("div");
+        ghostEl.setAttribute("aria-hidden", "true");
+        ghostEl.style.cssText = "position:fixed;left:" + (p.rect.left - scrollX) + "px;top:" + (p.rect.top - scrollY) + "px;width:" + p.rect.width + "px;height:" + p.rect.height + "px;border-radius:" + (p.radius || "0") + ";overflow:hidden;pointer-events:none;z-index:2147483647;view-transition-name:" + NAME;
+        if (p.src) {
+          var img = document.createElement("img");
+          img.alt = "";
+          img.src = p.src;
+          img.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:top left;display:block";
+          ghostEl.appendChild(img);
+        }
+        document.documentElement.appendChild(ghostEl);
+      }
+      function dropGhost() {
+        if (ghostEl) ghostEl.remove();
+        ghostEl = null;
+      }
+      function siteBox() {
+        return document.querySelector("haxcms-site-builder");
+      }
+      // old document: name what is leaving, say where we are going
+      addEventListener("pageswap", function (e) {
+        if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+        var toSite = siteRootOf(e.activation.entry.url);
+        var type = typeFor(siteRootOf(location.href), toSite);
+        if (!type) return;
+        e.viewTransition.types.add(type);
+        if (type === "to-site") {
+          // every card's place, so coming back from any site has a card to land in
+          var places = {};
+          eachCard(function (card) {
+            var p = preview(card);
+            var site = siteRootOf(card.siteUrl || "");
+            if (p && site) {
+              places[site] = p;
+              if (site === toSite) ghost(p);
+            }
+          });
+          try { sessionStorage.setItem(KEY, JSON.stringify(places)); } catch (err) {}
+        } else if (type === "to-workbench" && siteBox()) {
+          siteBox().style.viewTransitionName = NAME;
+        }
+      });
+      // new document: name what is arriving
+      addEventListener("pagereveal", function (e) {
+        if (!e.viewTransition) return;
+        var act = window.navigation && navigation.activation;
+        var from = act && act.from ? act.from.url : null;
+        if (!from) return;
+        var fromSite = siteRootOf(from);
+        var type = typeFor(fromSite, siteRootOf(location.href));
+        if (!type) return;
+        e.viewTransition.types.add(type);
+        if (type === "to-site" && siteBox()) {
+          siteBox().style.viewTransitionName = NAME;
+          e.viewTransition.finished.finally(function () { siteBox().style.removeProperty("view-transition-name"); });
+        } else if (type === "to-workbench") {
+          // the live card when the workbench comes back from the back/forward
+          // cache, otherwise where the card was when we left
+          var p = null;
+          eachCard(function (card) { if (!p && siteRootOf(card.siteUrl || "") === fromSite) p = preview(card); });
+          if (!p) {
+            try {
+              var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+              if (saved && saved[fromSite]) p = saved[fromSite];
+            } catch (err) {}
+          }
+          if (p) {
+            ghost(p);
+            e.viewTransition.finished.finally(dropGhost);
+          }
+        }
+      });
+      // back/forward cache: a page comes back with its copy still on it
+      addEventListener("pageshow", function (e) { if (e.persisted) dropGhost(); });
+    })();
+  </script>
+HAXCMS_VIEW_TRANSITIONS;
+    }
+    public static function bootImportsMarkup($base = './', $themePath = '') {
+      $base = (string) $base;
+      if (!preg_match('/^(?:\.\/|https?:\/\/[a-z0-9.-]+(?::[0-9]+)?\/(?:[a-z0-9._~%-]+\/)*)$/i', $base)) {
+        return '';
+      }
+      $paths = self::bootImportPaths($themePath);
+      // every value matched an allow-list above, so plain JSON quoting gives
+      // the same "..." strings JSON.stringify does in haxcms-nodejs
+      $flags = JSON_UNESCAPED_SLASHES;
+      $js = '(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||' . json_encode($base, $flags) . ')+"build/es6/node_modules/";' .
+        json_encode($paths['registry'], $flags) .
+        '.forEach(function(p){import(c+p).catch(function(){});});';
+      if ($paths['custom'] !== '') {
+        $js .= 'if(!globalThis.__appCustomEnv){import(' . json_encode($paths['custom'], $flags) . ').catch(function(){});}';
+      }
+      $js .= '})();';
+      return '  <script data-haxcms-boot>' . $js . '</script>';
+    }
     public function getSiteMetadata($page = NULL, $domain = NULL, $cdn = '') {
+      // the caller's own $cdn, kept before the global CDN setting is applied
+      $requestedCdn = (string) $cdn;
       $preloadTags = array();
       $content = $this->getPageContent($page);
       preg_match_all("/<(?:\"-[^\"]*\"['\"]*|'[^']*'['\"]*|[^'\">])+>/", $content, $matches);
@@ -422,7 +625,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
       $themePreload = '';
       // sanity check, then preload the theme
       if (isset($this->manifest->metadata->theme->path)) {
-        $themePath = $this->esc(str_replace("@lrnwebcomponents/", "@haxtheweb/", (string) $this->manifest->metadata->theme->path));
+        $themePath = $this->esc((string) $this->manifest->metadata->theme->path);
         $themePreload = '  <link rel="preload" href="' . $base . 'build/es6/node_modules/' . $themePath . '" as="script" crossorigin="anonymous" />
           <link rel="modulepreload" href="' . $base . 'build/es6/node_modules/' . $themePath . '" />';
       }
@@ -447,7 +650,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
       // canonical flag, if set we use the domain field
       if (isset($this->manifest->metadata->site->settings->canonical) && $this->manifest->metadata->site->settings->canonical) {
         if (isset($this->manifest->metadata->site->domain) && $this->manifest->metadata->site->domain != '') {
-          $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl($this->manifest->metadata->site->domain . '/' . $page->slug)) . '" />' . "\n";
+          $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl(rtrim($this->manifest->metadata->site->domain, '/') . '/' . $page->slug)) . '" />' . "\n";
         }
         else {
           $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl($domain)) . '" />' . "\n";
@@ -483,6 +686,8 @@ if (!isset($GLOBALS['HAXCMS'])) {
           <link rel="preload" href="' . $base . 'build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" as="script" crossorigin="anonymous" />
           <link rel="modulepreload" href="' . $base . 'build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" />
         ' . $themePreload . $contentPreload . '
+        ' . self::bootImportsMarkup($requestedCdn == '' ? $this->getCDNForDynamic() : $base, isset($this->manifest->metadata->theme->path) ? (string) $this->manifest->metadata->theme->path : '') . '
+' . self::viewTransitionsMarkup() . '
           <link rel="preload" href="' . $base . 'build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />
           <meta name="generator" content="HAXcms" />
         ' . $canonical . $prevResource . $nextResource . '  <link rel="manifest" href="manifest.json" />
@@ -866,25 +1071,40 @@ if (!isset($GLOBALS['HAXCMS'])) {
       if (!isset($fileName)) {
         // if no logo, just bail with an easy standard one
         if (!isset($this->manifest->metadata->site->logo) || (isset($this->manifest->metadata->site) && ($this->manifest->metadata->site->logo == '' || $this->manifest->metadata->site->logo == null || $this->manifest->metadata->site->logo == "null"))) {
-          $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+          // the 16 and 32 pixel sizes are the shipped assets/favicon.png
+          if ((string) $height === '16' || (string) $height === '32') {
+            $fileName = 'assets/favicon.png';
+          }
+          else {
+            $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+          }
         }
         else {
           // ensure this path exists otherwise let's create it on the fly
           $path = '/';
-          // support for default so we compress it using same engine
-          if ($this->manifest->metadata->site->logo == 'assets/banner.jpg') {
-            $fileName = str_replace('assets/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $this->manifest->metadata->site->logo);
+          $logo = $this->manifest->metadata->site->logo;
+          if (!is_string($logo) || strpos($logo, 'files/') !== 0) {
+            // same rule as the backends (haxtheweb/issues#3322): only a logo
+            // under files/ has sized copies; any other logo (the default
+            // assets/future-traveler.png, or an older assets/banner.jpg)
+            // uses the icons the boilerplate ships, one per size
+            if ((string) $height === '16' || (string) $height === '32') {
+              $fileName = 'assets/favicon.png';
+            }
+            else {
+              $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+            }
           }
           else {
-            $fileName = str_replace('files/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $this->manifest->metadata->site->logo);
-          }
-          // always replace this terrible name
-          $fileName = str_replace('.jpeg', '.jpg', $fileName);
-          if ($format == "jpg") {
-            $fileName = str_replace('.png', '.jpg', $fileName);
-          }
-          else {
-            $fileName = str_replace('.jpg', '.png', $fileName);
+            $fileName = str_replace('files/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $logo);
+            // always replace this terrible name
+            $fileName = str_replace('.jpeg', '.jpg', $fileName);
+            if ($format == "jpg") {
+              $fileName = str_replace('.png', '.jpg', $fileName);
+            }
+            else {
+              $fileName = str_replace('.jpg', '.png', $fileName);
+            }
           }
         }
       }
@@ -916,6 +1136,25 @@ if (!isset($GLOBALS['HAXCMS'])) {
       }
       $uri = '/' . ltrim($uri, '/');
       return $uri;
+    }
+    /**
+     * Where this site is served from, with a trailing slash: the value of the
+     * <base> tag. The page shell links its scripts, site.json and files
+     * relatively, so this must be the site folder at every page depth
+     * (/lesson/intro included), never the requested page. Taken from
+     * HAXSITE_BASE_URL when set (a URL or a path, same variable the multi-site
+     * renderer reads), else from the folder of SCRIPT_NAME: / at the web root,
+     * /site/ in a sub-directory.
+     * @return string such as "/" or "/site/"
+     */
+    public function getSiteBasePath() {
+      $envBase = getenv('HAXSITE_BASE_URL');
+      if (is_string($envBase) && trim($envBase) !== '') {
+        return rtrim(trim($envBase), '/') . '/';
+      }
+      $scriptName = isset($_SERVER['SCRIPT_NAME']) && is_string($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
+      $folder = trim(dirname('/' . trim(str_replace('\\', '/', $scriptName), '/')), '/\\');
+      return $folder === '' ? '/' : '/' . $folder . '/';
     }
     /**
      * The requested page path, relative to where this site is served from
@@ -1242,8 +1481,9 @@ if (!isset($GLOBALS['HAXCMS'])) {
         return "\n  <!-- Service worker disabled via settings -->\n";
       }
       // support dynamic calculation
+      // the site's own folder: a single site is not under <sites>/<name>/
       if (is_null($basePath)) {
-        $basePath = $this->basePath . $this->manifest->metadata->site->name . '/';
+        $basePath = $this->basePath;
       }
       return "
       <script>

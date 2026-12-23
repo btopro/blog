@@ -73,7 +73,7 @@
                 "haxcms",
                 "agent-skill"
             ],
-            "description": "READ-ONLY WCAG 2.0 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building."
+            "description": "READ-ONLY WCAG 2.2 AA audit of authored HAX pages (alt text, headings, landmarks, contrast, captions, keyboard, ARIA, target size) with HAX remediation. Use for \"is this accessible\" or \"audit for WCAG\". Diagnoses only; hands off to hax-site-building."
         }
     ]
 }

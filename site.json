@@ -2,7 +2,7 @@
     "id": "99e4b4fb-bc10-4540-96b1-c12c79982fdf",
     "title": "bto.pro",
     "author": "",
-    "description": "All things btopro on my own blog.",
+    "description": "Build a bright future.",
     "license": "by-sa",
     "metadata": {
         "author": {
@@ -27,10 +27,11 @@
                 "forceUpgrade": true,
                 "gaID": "G-YTXEQB1N21",
                 "private": false,
-                "canonical": true
+                "canonical": true,
+                "attribution": false
             },
             "created": 1698074988,
-            "updated": 1797277108,
+            "updated": 1798046527,
             "git": {
                 "vendor": "github",
                 "branch": "gh-pages"
@@ -47,6 +48,15 @@
                 "bryan",
                 "author",
                 "family"
+            ],
+            "keywords": [
+                "web components",
+                "webdev",
+                "open education",
+                "hax the web",
+                "ubiquity",
+                "human",
+                "future"
             ]
         },
         "theme": {
